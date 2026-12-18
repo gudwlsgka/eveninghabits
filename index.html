@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저녁 습관 체크리스트</title>
+<meta name="claude:search" content="오늘 저녁 습관 10가지를 번호 목록에서 하나씩 체크하는 모바일 체크리스트입니다. 체크한 뒤 아래 버튼을 누르면 결과가 복사되고 코치의 카카오톡 오픈채팅이 열려 붙여넣어 보냅니다. 흰 바탕 표에 번호와 체크박스가 늘어선 자가 점검표 모양입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#16182a);--card:light-dark(#fff,#22253b);--line:light-dark(#d7dceb,#363a57);--ink:light-dark(#151826,#f1f2fa);--soft:light-dark(#5d637a,#a9aec8);--acc:#3d5bd9;--on:light-dark(#e9eeff,#2b3566)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,.num,.go b{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:26px 0 14px;text-align:center}
+.by{margin:0 0 4px;color:var(--soft);font-size:14px}
+h1{font-size:clamp(32px,8.5vw,46px);line-height:1.05;margin:0 0 8px}
+.lead{margin:0;color:var(--soft);font-size:16px}
+</style>
+<header class="wrap">
+  <p class="by">별빛은하 @seed.level55</p>
+  <h1>저녁 습관 체크리스트</h1>
+  <p class="lead">오늘 저녁 지킨 것에 체크하고, 맨 아래 버튼으로 결과를 보내 주세요.</p>
+</header>
+
+<style>
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;align-items:center;width:100%;min-height:64px;border:0;background:none;color:inherit;font:inherit;text-align:start;padding:10px 12px 10px 8px;cursor:pointer;transition:background .15s}
+.item[aria-checked=true]{background:var(--on)}
+.item:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.num{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--soft);border-radius:50%;font-size:16px;color:var(--soft);justify-self:center}
+.txt{font-size:17px;line-height:1.4;padding-right:8px}
+.box{justify-self:end;width:32px;height:32px;border:2.5px solid var(--soft);border-radius:6px;display:grid;place-items:center}
+.box svg{width:24px;height:24px;opacity:0;transition:opacity .15s}
+.item[aria-checked=true] .box{border-color:var(--acc);background:var(--acc)}
+.item[aria-checked=true] .box svg{opacity:1}
+.item[aria-checked=true] .num{border-color:var(--acc);color:var(--acc)}
+</style>
+<main class="wrap">
+  <ul class="list" id="list" role="group" aria-label="오늘 저녁 습관"></ul>
+</main>
+
+<style>
+.res{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 16px;margin:16px 0}
+.res h2{font-size:26px;margin:0 0 4px}
+.res .say{margin:0 0 14px;color:var(--soft)}
+.res label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.res input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.res input:focus-visible{outline:3px solid var(--acc)}
+.pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--soft)}
+footer{color:var(--soft);font-size:13px;padding:0 0 16px}
+footer p{margin:0 0 6px}
+</style>
+<section class="wrap">
+  <div class="res">
+    <h2 id="score">오늘 0 / 10</h2>
+    <p class="say" id="say">하나만 체크해도 충분해요.</p>
+    <label for="nick">오픈채팅 닉네임</label>
+    <input id="nick" maxlength="20" placeholder="예: 직장인 김OO" autocomplete="nickname">
+    <div class="pre" id="sum" aria-label="보낼 기록"></div>
+  </div>
+</section>
+<footer class="wrap">
+  <p>체크 기록은 이 휴대폰 브라우저에만 저장되고, 날짜가 바뀌면 새로 시작해요.</p>
+  <p>습관 기록용 체크리스트이며 진단 도구가 아니에요. 느끼는 변화에는 개인차가 있고, 불편이 오래가면 병원 진료를 먼저 받으세요.</p>
+</footer>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:648px;margin:0 auto;background:#fee500;color:#191919;text-decoration:none;border-radius:16px;min-height:60px;padding:8px 16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.go b{font-size:20px}
+.go small{font-size:13px}
+.go:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<div class="dock">
+  <a class="go" id="go" href="https://open.kakao.com/o/ssUewoFh"><b>오픈채팅으로 결과 보내기</b><small id="goMsg">누르면 결과가 복사돼요 · 채팅창에 붙여넣기</small></a>
+</div>
+
+<script>
+{
+  const ITEMS = [
+    '잠들기 3시간 전에 저녁 식사를 끝냈다',
+    '저녁을 15분 이상 천천히 먹었다',
+    '배가 80% 찼을 때 숟가락을 내려놓았다',
+    '저녁 식사 후 야식을 먹지 않았다',
+    '입이 심심할 때 따뜻한 물이나 차로 넘겼다',
+    '저녁에 채소 반찬을 한 가지 이상 먹었다',
+    '저녁 식사 후 10분 이상 가볍게 움직였다',
+    '잠들기 30분 전에 휴대폰을 내려놓았다',
+    '어제와 비슷한 시간에 잠자리에 들었다',
+    '내일 아침 마실 물 한 컵을 준비해 두었다'
+  ];
+  const KEY = 'seed-evening-list-v1';
+  const now = new Date();
+  const today = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  let s = { day: today, on: Array(ITEMS.length).fill(0), nick: '' };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved) { s.nick = saved.nick || ''; if (saved.day === today && Array.isArray(saved.on)) s.on = saved.on; }
+  } catch (e) {}
+  const hot = window.claude?.hot;
+  if (hot?.data?.on) s = Object.assign(s, hot.data);
+  hot?.snapshot?.(() => s);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+
+  const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const list = document.getElementById('list');
+  list.innerHTML = ITEMS.map((t, i) =>
+    `<li><button class="item" role="checkbox" data-i="${i}" aria-checked="false"><span class="num">${i + 1}</span><span class="txt">${t}</span><span class="box">${tick}</span></button></li>`).join('');
+
+  const summary = () => {
+    const n = s.on.filter(Boolean).length;
+    return [
+      `[저녁 습관 체크] ${s.nick.trim() || '닉네임 미입력'}`,
+      `${now.getMonth() + 1}/${now.getDate()} · 오늘 ${n} / ${ITEMS.length}`,
+      ...ITEMS.map((t, i) => `${s.on[i] ? '✅' : '⬜'} ${t}`)
+    ].join('\n');
+  };
+
+  const render = () => {
+    list.querySelectorAll('.item').forEach(b => b.setAttribute('aria-checked', !!s.on[+b.dataset.i]));
+    const n = s.on.filter(Boolean).length;
+    document.getElementById('score').textContent = `오늘 ${n} / ${ITEMS.length}`;
+    document.getElementById('say').textContent =
+      n === 0 ? '하나만 체크해도 충분해요.' :
+      n < 4 ? '좋은 시작이에요. 내일은 하나만 더 해봐요.' :
+      n < 8 ? '절반 넘게 지켰어요. 내일 아침이 어떤지 봐 주세요.' :
+      '오늘 저녁 정말 잘 보내셨어요.';
+    document.getElementById('sum').textContent = summary();
+  };
+
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.item');
+    if (!b) return;
+    const i = +b.dataset.i;
+    s.on[i] = s.on[i] ? 0 : 1;
+    save(); render();
+  });
+
+  const nick = document.getElementById('nick');
+  nick.value = s.nick;
+  nick.addEventListener('input', () => { s.nick = nick.value; save(); render(); });
+
+  const goMsg = document.getElementById('goMsg');
+  document.getElementById('go').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(summary()); goMsg.textContent = '결과가 복사됐어요 · 채팅창에 붙여넣어 주세요'; }
+    catch (e) { goMsg.textContent = '복사가 막혔어요 · 위 "보낼 기록"을 길게 눌러 복사해 주세요'; }
+  });
+
+  render();
+}
+</script>
+</body>
+</html>
